@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>LLM Wiki：AI Agents</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f3ec;--card:#ebe6da;--ink:#1d2433;--mute:#5c6478;--acc:#c85a22;--acc2:#2f7f8f;--line:#d8d2c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b27;--card:#202838;--ink:#eae6dc;--mute:#9aa3b8;--acc:#f0884f;--acc2:#5fb3c4;--line:#323b50}}
+:root[data-theme="dark"]{--bg:#161b27;--card:#202838;--ink:#eae6dc;--mute:#9aa3b8;--acc:#f0884f;--acc2:#5fb3c4;--line:#323b50}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;line-height:1.75}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1200px;margin:0 auto}
+nav{padding:24px 16px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
+nav .t{font-weight:700;font-size:18px;margin-bottom:8px;color:var(--acc)}nav h4{margin:16px 0 4px;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.nv{display:block;padding:4px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}.nv:hover{background:var(--card)}.nv.on{background:var(--card);border-left:4px solid var(--acc);font-weight:700}
+main{padding:32px 36px 80px;min-width:0}h1{font-size:30px;line-height:1.3;margin:0 0 16px}h2{font-size:22px;margin:28px 0 8px;color:var(--acc2)}
+p,li{font-size:17px}ul{padding-left:22px}a{color:var(--acc);word-break:break-all}li{margin:6px 0}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px 18px 60px}}
+</style></head><body><div class="wrap"><nav><div class="t">LLM Wiki<br>AI Agents</div><a class="nv" data-p="index" href="#index">首頁</a><h4>三層</h4><a class="nv" data-p="raw" href="#raw">原始資料層（raw sources）</a><a class="nv" data-p="schema" href="#schema">Wiki 維護規則</a><h4>來源</h4><a class="nv" data-p="S1" href="#S1">S1 Building effective agents（A 級）</a><a class="nv" data-p="S2" href="#S2">S2 A practical guide to building agents（A 級）</a><a class="nv" data-p="S3" href="#S3">S3 ReAct（A 級，論文）</a><a class="nv" data-p="S4" href="#S4">S4 LLM Powered Autonomous Agents（A 級，知名技術部落格）</a><a class="nv" data-p="S5" href="#S5">S5 How we built our multi-agent research system（A 級，廠商自述）</a><a class="nv" data-p="S6" href="#S6">S6 官方簡介（A 級）</a><h4>概念</h4><a class="nv" data-p="agent-definition" href="#agent-definition">什麼是 AI Agent</a><a class="nv" data-p="agent-loop" href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a><a class="nv" data-p="components" href="#components">Agent 的組成</a><a class="nv" data-p="workflow-patterns" href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a><a class="nv" data-p="multi-agent" href="#multi-agent">多 Agent 系統</a><a class="nv" data-p="tools-and-mcp" href="#tools-and-mcp">工具設計與 MCP</a><a class="nv" data-p="guardrails-and-when-to-use" href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a><h4>實體</h4><a class="nv" data-p="entity-anthropic" href="#entity-anthropic">Anthropic</a><a class="nv" data-p="entity-openai" href="#entity-openai">OpenAI</a><h4>查詢歸檔</h4><a class="nv" data-p="query-deck-outline" href="#query-deck-outline">簡報大綱（已歸檔回 Wiki）</a><h4>維護</h4><a class="nv" data-p="lint" href="#lint">Lint 報告（2026-11-23，第一次）</a><a class="nv" data-p="log" href="#log">操作紀錄（log）</a></nav><main><article id="p-index" hidden><h1>首頁：LLM Wiki — AI Agents</h1>
+<p>這是依 Karpathy「LLM Wiki」模式建立的知識庫：AI 持續整理與維護，我負責選來源與提問。三層結構：<a href="#raw">原始資料層（raw sources）</a>（原始資料）、本 Wiki（整理頁）、<a href="#schema">Wiki 維護規則</a>（規則）。三種操作：ingest、query、lint，紀錄在 <a href="#log">操作紀錄（log）</a> 與 <a href="#lint">Lint 報告（2026-11-23，第一次）</a>。</p>
+<h2>來源（ingest 6 篇）</h2>
+<ul>
+<li><a href="#S1">S1</a> Building effective agents（A 級）</li>
+<li><a href="#S2">S2</a> A practical guide to building agents（A 級）</li>
+<li><a href="#S3">S3</a> ReAct（A 級，論文）</li>
+<li><a href="#S4">S4</a> LLM Powered Autonomous Agents（A 級，知名技術部落格）</li>
+<li><a href="#S5">S5</a> How we built our multi-agent research system（A 級，廠商自述）</li>
+<li><a href="#S6">S6</a> 官方簡介（A 級）</li>
+</ul>
+<h2>概念</h2>
+<ul>
+<li><a href="#agent-definition">什麼是 AI Agent</a> 什麼是 AI Agent</li>
+<li><a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a> Agent 迴圈（思考 → 行動 → 觀察）</li>
+<li><a href="#components">Agent 的組成</a> Agent 的組成</li>
+<li><a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a> 五種 Workflow 模式（Anthropic）</li>
+<li><a href="#multi-agent">多 Agent 系統</a> 多 Agent 系統</li>
+<li><a href="#tools-and-mcp">工具設計與 MCP</a> 工具設計與 MCP</li>
+<li><a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a> 何時用 agent、如何控風險</li>
+</ul>
+<h2>實體</h2>
+<ul>
+<li><a href="#entity-anthropic">Anthropic</a></li>
+<li><a href="#entity-openai">OpenAI</a></li>
+</ul>
+<h2>查詢結果（歸檔）</h2>
+<ul>
+<li><a href="#query-deck-outline">簡報大綱（已歸檔回 Wiki）</a> 簡報大綱</li>
+</ul></article><article id="p-raw" hidden><h1>原始資料層（raw sources）</h1>
+<p>原則：raw 層不可被 AI 改寫，只記錄「從哪裡、何時、怎麼取得」。基於著作權，不在本站轉載原文，一律連回原網址。</p>
+<ul>
+<li>S1｜取得日 2026-11-23｜web_fetch 全文｜<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li>S2｜2026-11-23｜搜尋摘錄（官方 PDF）｜<a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" target="_blank" rel="noopener">https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf</a></li>
+<li>S2 補充頁｜2026-11-23｜搜尋摘錄｜<a href="https://developers.openai.com/tracks/building-agents" target="_blank" rel="noopener">https://developers.openai.com/tracks/building-agents</a></li>
+<li>S3｜2026-11-23｜arXiv 摘要與片段｜<a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">https://arxiv.org/abs/2210.03629</a></li>
+<li>S4｜2026-11-23｜搜尋摘錄｜<a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener">https://lilianweng.github.io/posts/2023-06-23-agent/</a></li>
+<li>S5｜2026-11-23｜搜尋摘錄｜<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">https://www.anthropic.com/engineering/multi-agent-research-system</a></li>
+<li>S6｜2026-11-23｜官方文件摘錄｜<a href="https://modelcontextprotocol.io/docs/getting-started/intro.md" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/getting-started/intro.md</a></li>
+<li>誠實限制：只有 S1 讀過全文，其餘為摘錄，詳見 <a href="#lint">Lint 報告（2026-11-23，第一次）</a>。</li>
+<li>對應的整理頁：<a href="#S1">S1</a>、<a href="#S2">S2</a>、<a href="#S3">S3</a>、<a href="#S4">S4</a>、<a href="#S5">S5</a>、<a href="#S6">S6</a></li>
+</ul></article><article id="p-schema" hidden><h1>Schema：Wiki 維護規則</h1>
+<ul>
+<li>主題：AI Agents。語言：繁體中文。</li>
+<li>三層：raw（只記錄來源，不改寫）、wiki（AI 維護的整理頁）、schema（本頁）。</li>
+<li>每個概念頁的事實句必須標來源 [S#]；沒有來源的不寫進概念頁。</li>
+<li>來源分級：A 官方或論文；B 第三方整理，只能輔助。數字與定義只引用 A 級；廠商自家評測要註明。</li>
+<li>發布超過一年的來源標「可能過時」。</li>
+<li>各來源說法不同時，寫成「分歧」，不要偷偷選一個。</li>
+<li>Ingest 流程：取得 → 來源檢查（原文？日期？轉載？）→ 寫來源頁 → 更新概念與實體頁、交叉連結 → 更新 <a href="#index">AI Agents</a> → 寫入 <a href="#log">操作紀錄（log）</a>。</li>
+<li>Query 流程：先讀 <a href="#index">AI Agents</a> 再讀相關頁；好答案存回 Wiki（例如 <a href="#query-deck-outline">簡報大綱（已歸檔回 Wiki）</a>）。</li>
+<li>Lint 流程：檢查無來源句、壞連結、孤兒頁、過時來源、分歧、資料缺口，結果寫入 <a href="#lint">Lint 報告（2026-11-23，第一次）</a>。</li>
+<li>簡報只能使用 Wiki 概念頁內已標來源的句子。</li>
+</ul></article><article id="p-S1" hidden><h1>S1 Anthropic — Building effective agents（A 級）</h1>
+<ul>
+<li>網址：<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li>發布 2024-12-19；頁面頂端註明「2024 年 12 月之後工具生態已有很大變化」→ 概念仍可用，工具細節可能過時</li>
+<li>查證方式：web_fetch 全文</li>
+<li>重點：workflows（預先定義的程式路徑）vs agents（LLM 動態決定流程與工具）；先找最簡單解法；五種 workflow 模式；agent = LLM 依環境回饋、用工具、在迴圈中運作；三原則 simplicity / transparency / ACI；SWE-bench 實作中花在優化工具的時間多於整體 prompt</li>
+<li>時效標記：發布超過一年，標「可能過時」。</li>
+<li>支撐的概念頁：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a>、<a href="#components">Agent 的組成</a>、<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a></li>
+</ul></article><article id="p-S2" hidden><h1>S2 OpenAI — A practical guide to building agents（A 級）</h1>
+<ul>
+<li>網址：<a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" target="_blank" rel="noopener">https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf</a> （2025-04）</li>
+<li>查證方式：搜尋結果中的官方 PDF 摘錄（未整份 fetch）</li>
+<li>重點：agent 三要素 model / tools / instructions；agent 在明確 guardrails 內動態選工具；先用單一 agent，工具太多再拆成多 agent；Manager Pattern（agent 當 tool 給其他 agent 用）；guardrails 需分層</li>
+<li>支撐的概念頁：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#components">Agent 的組成</a>、<a href="#multi-agent">多 Agent 系統</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a></li>
+</ul></article><article id="p-S3" hidden><h1>S3 Yao et al. — ReAct（A 級，論文）</h1>
+<ul>
+<li>網址：<a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">https://arxiv.org/abs/2210.03629</a> （2022-10；ICLR 2023）</li>
+<li>查證方式：arXiv 摘要與論文片段（搜尋結果）</li>
+<li>重點：讓 LLM 交錯產生「推理軌跡」與「行動」；推理幫忙規劃與處理例外，行動讓模型向外部（如 Wikipedia API）取資訊；在 ALFWorld、WebShop 上成功率分別比模仿學習／強化學習高 34%、10%（絕對值）</li>
+<li>時效標記：發布超過一年，標「可能過時」。S3 的 34%/10% 是與 2022 年基線方法的比較，不代表現在的最佳做法。</li>
+<li>支撐的概念頁：<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a></li>
+</ul></article><article id="p-S4" hidden><h1>S4 Lilian Weng — LLM Powered Autonomous Agents（A 級，知名技術部落格）</h1>
+<ul>
+<li>網址：<a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener">https://lilianweng.github.io/posts/2023-06-23-agent/</a> （2023-06-23，已逾三年 → 可能過時）</li>
+<li>查證方式：搜尋結果摘錄</li>
+<li>重點：LLM 當「大腦」，搭配 Planning（拆子目標、自我反思）、Memory（短期＝context 內學習；長期＝外部向量庫檢索）、Tool use（呼叫外部 API）</li>
+<li>時效標記：發布超過一年，標「可能過時」。</li>
+<li>支撐的概念頁：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#components">Agent 的組成</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a></li>
+</ul></article><article id="p-S5" hidden><h1>S5 Anthropic — How we built our multi-agent research system（A 級，廠商自述）</h1>
+<ul>
+<li>網址：<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">https://www.anthropic.com/engineering/multi-agent-research-system</a> （2025-06-13）</li>
+<li>查證方式：搜尋結果摘錄</li>
+<li>重點：orchestrator-worker；lead agent 規劃並平行派出 subagents；內部評測 Opus 4 lead + Sonnet 4 subagents 比單一 Opus 4 高 90.2%（廠商內部評測）；token 用量：agent 約為聊天 4 倍、multi-agent 約 15 倍；子任務需有目標、輸出格式、工具指引、邊界；加入 CitationAgent 處理引用</li>
+<li>支撐的概念頁：<a href="#multi-agent">多 Agent 系統</a></li>
+</ul></article><article id="p-S6" hidden><h1>S6 Model Context Protocol — 官方簡介（A 級）</h1>
+<ul>
+<li>網址：<a href="https://modelcontextprotocol.io/docs/getting-started/intro.md" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/getting-started/intro.md</a></li>
+<li>查證方式：搜尋結果中的官方文件摘錄</li>
+<li>重點：MCP 是連接 AI 應用與外部系統（資料來源、工具、工作流程）的開源標準，官方比喻為 AI 應用的 USB-C 接口；Anthropic 於 2024-11 推出（日期來自第三方 DigitalOcean 教學，B 級，僅供參考）</li>
+<li>支撐的概念頁：<a href="#tools-and-mcp">工具設計與 MCP</a></li>
+</ul></article><article id="p-agent-definition" hidden><h1>什麼是 AI Agent</h1>
+<ul>
+<li>Anthropic 把所有變體統稱 agentic systems，再區分 workflows 與 agents [S1]。</li>
+<li>Agent：LLM 動態決定自己的流程與工具使用，掌控如何完成任務 [S1]；實作上通常就是「LLM 依環境回饋、在迴圈中使用工具」[S1]。</li>
+<li>OpenAI 的說法：agent 具備 instructions（該做什麼）、guardrails（不該做什麼）與 tools（能做什麼），代表使用者採取行動 [S2]。</li>
+<li>分歧：Anthropic 以「誰控制流程」分 workflow/agent [S1]；OpenAI 以「三要素」描述 agent [S2]；Weng 以「規劃／記憶／工具」描述 [S4]。三者角度不同、不互相否定。</li>
+</ul>
+<p>相關頁面：<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a>、<a href="#components">Agent 的組成</a>、<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a>、<a href="#entity-anthropic">Anthropic</a>、<a href="#entity-openai">OpenAI</a></p></article><article id="p-agent-loop" hidden><h1>Agent 迴圈（思考 → 行動 → 觀察）</h1>
+<ul>
+<li>ReAct：讓模型交錯產生推理與行動；推理幫助擬定、追蹤、更新計畫並處理例外，行動讓模型與知識庫或環境互動取得資訊 [S3]。</li>
+<li>在 HotpotQA、Fever 上，透過 Wikipedia API 互動可減少 chain-of-thought 的幻覺與錯誤累積 [S3]。</li>
+<li>ALFWorld、WebShop 成功率分別比模仿／強化學習方法高 34%、10%（絕對值）[S3]。</li>
+<li>執行中，agent 每一步要從環境取得「ground truth」（工具結果、程式執行結果）來判斷進度；可在檢查點或遇阻時請人類介入；通常設定停止條件（如最大迭代次數）[S1]。</li>
+</ul>
+<p>相關頁面：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a></p></article><article id="p-components" hidden><h1>Agent 的組成</h1>
+<ul>
+<li>基本積木是「augmented LLM」：LLM 加上檢索、工具、記憶 [S1]。</li>
+<li>OpenAI：model、tools、instructions；model 先用最強模型達到準確度，再換小模型降成本 [S2]。</li>
+<li>Weng：Planning（拆解子目標、自我反思）、Memory（短期＝context 內；長期＝外部向量庫）、Tool use（呼叫外部 API 補足模型缺少的資訊）[S4]。</li>
+<li>分歧：OpenAI 把 instructions/guardrails 列為組成，Weng 把 memory/planning 列為組成 [S2][S4]；教學時可合併成「大腦、工具、記憶、規則」四塊。</li>
+<li>整合說明：「大腦、工具、記憶、規則」四塊是本 Wiki 為教學所做的整合，不是任何單一來源的原話。</li>
+</ul>
+<p>相關頁面：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#multi-agent">多 Agent 系統</a></p></article><article id="p-workflow-patterns" hidden><h1>五種 Workflow 模式（Anthropic）</h1>
+<p>1. Prompt chaining：任務拆成固定步驟，前一步輸出餵下一步，可加程式化 gate 檢查 [S1]。</p>
+<p>2. Routing：先分類輸入，再導向專門流程 [S1]。</p>
+<p>3. Parallelization：sectioning（拆獨立子任務）與 voting（同任務多次取共識）[S1]。</p>
+<p>4. Orchestrator-workers：中央 LLM 動態拆任務、派給 worker 再整合；子任務事先不固定 [S1]。</p>
+<p>5. Evaluator-optimizer：一個 LLM 產出、另一個評估並回饋，形成迴圈；適合有明確評估標準時 [S1]。</p>
+<p>相關頁面：<a href="#multi-agent">多 Agent 系統</a>、<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a></p></article><article id="p-multi-agent" hidden><h1>多 Agent 系統</h1>
+<ul>
+<li>Anthropic Research 採 orchestrator-worker：lead agent 規劃並平行派出 subagents [S5]。</li>
+<li>廠商內部評測：Opus 4 為 lead、Sonnet 4 為 subagents，比單一 Opus 4 高 90.2%（內部評測，非獨立驗證）[S5]。</li>
+<li>成本：agent 約用聊天的 4 倍 token，multi-agent 約 15 倍 [S5]。</li>
+<li>適合：高度可平行、資訊超出單一 context、需接多種複雜工具的高價值任務 [S5]。</li>
+<li>委派要寫清楚：目標、輸出格式、工具與來源指引、任務邊界；太短的指令會造成誤解或重複搜尋 [S5]。</li>
+<li>OpenAI 建議先用單一 agent，工具變多再拆分；並提出 Manager Pattern [S2]。</li>
+</ul>
+<p>相關頁面：<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>、<a href="#entity-anthropic">Anthropic</a></p></article><article id="p-tools-and-mcp" hidden><h1>工具設計與 MCP</h1>
+<ul>
+<li>工具定義要像 prompt 一樣用心；Anthropic 稱為 agent-computer interface（ACI）[S1]。</li>
+<li>做法：站在模型角度檢查工具是否好懂、附範例與邊界、大量測試看模型怎麼犯錯、用 poka-yoke 讓錯誤更難發生 [S1]。</li>
+<li>實例：SWE-bench agent 花在優化工具的時間多於整體 prompt；改成一律要求絕對路徑後模型用得很順 [S1]。</li>
+<li>MCP：連接 AI 應用與外部資料、工具、工作流程的開源標準，官方比喻為 USB-C [S6]。</li>
+<li>分歧（框架）：S1 建議先直接用 LLM API，用框架要看懂底層程式 [S1]；S2 以 Agents SDK 示範，但說明同樣概念可用任何函式庫或從頭實作 [S2]。兩者不衝突：重點是看得懂底層。</li>
+</ul>
+<p>相關頁面：<a href="#components">Agent 的組成</a>、<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a>、<a href="#entity-anthropic">Anthropic</a></p></article><article id="p-guardrails-and-when-to-use" hidden><h1>何時用 agent、如何控風險</h1>
+<ul>
+<li>先找最簡單的解法；agentic 系統用延遲與成本換效能；許多應用只要最佳化單次 LLM 呼叫＋檢索＋範例就夠 [S1]。</li>
+<li>Workflow 適合定義明確、需要可預測；agent 適合需要彈性與模型自主決策 [S1]。</li>
+<li>Agent 的代價：成本較高、錯誤可能累積；建議在沙盒中充分測試並加 guardrails [S1]。</li>
+<li>OpenAI：guardrails 要分層，不能只靠單一防線 [S2]。</li>
+<li>三原則：簡單、透明（顯示規劃步驟）、把工具文件與測試做好 [S1]。</li>
+<li>時效提醒：S1 原文註明工具生態自 2024-12 起已有很大變化 [S1]；S4 為 2023 年文章 [S4]。</li>
+</ul>
+<p>相關頁面：<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#multi-agent">多 Agent 系統</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#entity-openai">OpenAI</a></p></article><article id="p-entity-anthropic" hidden><h1>實體：Anthropic</h1>
+<ul>
+<li>在本 Wiki 中是 S1（Building effective agents）與 S5（多 agent 研究系統）的作者，也是 MCP 的提出者之一（MCP 為開源標準 [S6]）。</li>
+<li>主張：先用簡單方案；workflow 與 agent 分開看 [S1]；多 agent 適合高價值、可平行的任務 [S5]。</li>
+<li>注意：S5 的 90.2% 是廠商自家內部評測，不是獨立驗證 [S5]。</li>
+<li>相關頁面：<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a>、<a href="#multi-agent">多 Agent 系統</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#S1">S1</a>、<a href="#S5">S5</a></li>
+</ul></article><article id="p-entity-openai" hidden><h1>實體：OpenAI</h1>
+<ul>
+<li>在本 Wiki 中是 S2（A practical guide to building agents）的作者。</li>
+<li>主張：agent 由 model、tools、instructions 組成；先用單一 agent；guardrails 要分層 [S2]。</li>
+<li>相關頁面：<a href="#components">Agent 的組成</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>、<a href="#S2">S2</a></li>
+</ul></article><article id="p-query-deck-outline" hidden><h1>查詢結果：簡報大綱（已歸檔回 Wiki）</h1>
+<p>這是向 Wiki 提問「如何對初學者講 AI Agents」所得的答案；依 Karpathy 的做法，好答案要存回 Wiki。簡報每一張只能使用下列頁面的內容。</p>
+<ul>
+<li>第 1 張 封面：<a href="#index">AI Agents</a></li>
+<li>第 2 張 Workflow 與 Agent：<a href="#agent-definition">什麼是 AI Agent</a></li>
+<li>第 3 張 思考、行動、觀察：<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a></li>
+<li>第 4 張 四塊組成：<a href="#components">Agent 的組成</a></li>
+<li>第 5 張 五種 Workflow：<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a></li>
+<li>第 6 張 多 agent：<a href="#multi-agent">多 Agent 系統</a></li>
+<li>第 7 張 何時使用：<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>、<a href="#tools-and-mcp">工具設計與 MCP</a></li>
+</ul></article><article id="p-lint" hidden><h1>Lint 報告（2026-11-23，第一次）</h1>
+<p>自動檢查（用程式掃描全部頁面）：</p>
+<ul>
+<li>概念頁中沒有標來源的條列句：1 句（components）</li>
+<li>壞掉的 <a href="#連結">連結</a>：0 個</li>
+<li>沒有任何頁面連到的孤兒頁：0 個</li>
+<li>頁面總數：21（含 index、schema、lint、log）</li>
+</ul>
+<p>判讀檢查（由 AI 逐頁比對後的結論）：</p>
+<ul>
+<li>上面那 1 句無來源的句子，是 <a href="#components">Agent 的組成</a> 的「整合說明」，它是本 Wiki 對自己做法的說明，不是事實主張，所以刻意不標來源；已保留並在頁面中明講。</li>
+<li>時效：S1（2024-12）、S3（2022-10）、S4（2023-06）發布超過一年，已在來源頁標「可能過時」。這是 lint 新發現：第一版只標了 S1、S4，漏了 S3。</li>
+<li>分歧：已記錄兩處。agent 的定義與組成各家分類不同（<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#components">Agent 的組成</a>）；是否先用框架（<a href="#tools-and-mcp">工具設計與 MCP</a>）。</li>
+<li>數字：90.2%、約 15 倍、34%/10% 只引用 A 級來源，90.2% 標註為廠商內部評測（<a href="#multi-agent">多 Agent 系統</a>）。</li>
+<li>整合說法：「四塊組成」已在 <a href="#components">Agent 的組成</a> 標明是本 Wiki 的教學整合。</li>
+<li>資料缺口（尚未 ingest，列為下一步）：agent 評測方法、提示注入等安全議題、記憶機制細節。</li>
+<li>查證深度：只有 S1 讀過全文，其他來源為官方頁面摘錄，建議人工點開原文複核（見 <a href="#raw">原始資料層（raw sources）</a>）。</li>
+</ul></article><article id="p-log" hidden><h1>操作紀錄（log）</h1>
+<p>格式：## [日期] 操作 | 標題，可用 grep 查詢。</p>
+<h2>[2026-11-23] schema | 與使用者討論並建立規則</h2>
+<p>比較 5 個候選主題後選定 AI Agents，訂出 <a href="#schema">Wiki 維護規則</a>。</p>
+<h2>[2026-11-23] ingest | S1 Building effective agents（A 級）</h2>
+<p>影響頁面：<a href="#S1">S1</a>、<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a>、<a href="#components">Agent 的組成</a>、<a href="#workflow-patterns">五種 Workflow 模式（Anthropic）</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>。檢查：搜尋結果混入多個轉載與摘要，改用 web_fetch 取得官方全文；第三方摘要說「SWE-bench 花更多時間優化工具」，與全文比對後確認屬實。頁首註明工具生態已變，標可能過時。</p>
+<h2>[2026-11-23] ingest | S2 A practical guide to building agents（A 級）</h2>
+<p>影響頁面：<a href="#S2">S2</a>、<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#components">Agent 的組成</a>、<a href="#multi-agent">多 Agent 系統</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>。檢查：確認 instructions／guardrails 定義出自開發者學習頁，補上第二個網址。</p>
+<h2>[2026-11-23] ingest | S3 ReAct（A 級，論文）</h2>
+<p>影響頁面：<a href="#S3">S3</a>、<a href="#agent-loop">Agent 迴圈（思考 → 行動 → 觀察）</a>。檢查：數字只引用論文摘要；lint 時補上可能過時標記。</p>
+<h2>[2026-11-23] ingest | S4 LLM Powered Autonomous Agents（A 級，知名技術部落格）</h2>
+<p>影響頁面：<a href="#S4">S4</a>、<a href="#agent-definition">什麼是 AI Agent</a>、<a href="#components">Agent 的組成</a>、<a href="#guardrails-and-when-to-use">何時用 agent、如何控風險</a>。檢查：2023 年部落格，標可能過時。</p>
+<h2>[2026-11-23] ingest | S5 How we built our multi-agent research system（A 級，廠商自述）</h2>
+<p>影響頁面：<a href="#S5">S5</a>、<a href="#multi-agent">多 Agent 系統</a>。檢查：90.2% 與 15 倍為廠商內部評測，標註後才引用。</p>
+<h2>[2026-11-23] ingest | S6 官方簡介（A 級）</h2>
+<p>影響頁面：<a href="#S6">S6</a>、<a href="#tools-and-mcp">工具設計與 MCP</a>。檢查：官方文件，用來說明 MCP 定義。</p>
+<h2>[2026-11-23] query | 簡報大綱</h2>
+<p>歸檔為 <a href="#query-deck-outline">簡報大綱（已歸檔回 Wiki）</a>。</p>
+<h2>[2026-11-23] lint | 第一次 lint</h2>
+<p>結果見 <a href="#lint">Lint 報告（2026-11-23，第一次）</a>。發現 S3 漏標過時，已修正；另補「框架」分歧與「四塊組成是整合」兩處說明。</p>
+<h2>[2026-11-23] restructure | 改成 Karpathy 模式的網站</h2>
+<p>第一版只有 sources 與 concepts 兩類頁面，且沒有 raw 層、實體頁、交叉連結與 lint。老師要求依 Karpathy 的 LLM Wiki 重做，因此新增 <a href="#raw">原始資料層（raw sources）</a>、實體頁、<a href="#query-deck-outline">簡報大綱（已歸檔回 Wiki）</a>、<a href="#lint">Lint 報告（2026-11-23，第一次）</a>，並把整個 Wiki 做成可瀏覽網站。</p>
+<h2>[2026-11-23] slides | 簡報改以本網站為參考來源</h2>
+<p>每張簡報底部的來源連到對應的 Wiki 頁面。逐張比對後修正封面把部落格稱為「官方／論文」的說法。</p></article></main></div>
+<script>
+function show(){var id=(location.hash||'#index').slice(1);if(!document.getElementById('p-'+id))id='index';
+document.querySelectorAll('article').forEach(function(a){a.hidden=a.id!=='p-'+id});
+document.querySelectorAll('.nv').forEach(function(n){n.classList.toggle('on',n.dataset.p===id)});window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show();
+</script></body></html>
